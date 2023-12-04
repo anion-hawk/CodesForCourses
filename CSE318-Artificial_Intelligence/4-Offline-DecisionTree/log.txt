@@ -1,0 +1,125 @@
+dataset has been loaded : 1728 rows
+
+RUN 1
+dataset has been split : 1382/346
+model trained successfully
+correct predictions :  328/346
+accuracy :  0.947977
+
+RUN 2
+dataset has been split : 1382/346
+model trained successfully
+correct predictions :  313/346
+accuracy :  0.904624
+
+RUN 3
+dataset has been split : 1382/346
+model trained successfully
+correct predictions :  324/346
+accuracy :  0.936416
+
+RUN 4
+dataset has been split : 1382/346
+model trained successfully
+correct predictions :  318/346
+accuracy :  0.919075
+
+RUN 5
+dataset has been split : 1382/346
+model trained successfully
+correct predictions :  319/346
+accuracy :  0.921965
+
+RUN 6
+dataset has been split : 1382/346
+model trained successfully
+correct predictions :  327/346
+accuracy :  0.945087
+
+RUN 7
+dataset has been split : 1382/346
+model trained successfully
+correct predictions :  311/346
+accuracy :  0.898844
+
+RUN 8
+dataset has been split : 1382/346
+model trained successfully
+correct predictions :  317/346
+accuracy :  0.916185
+
+RUN 9
+dataset has been split : 1382/346
+model trained successfully
+correct predictions :  313/346
+accuracy :  0.904624
+
+RUN 10
+dataset has been split : 1382/346
+model trained successfully
+correct predictions :  308/346
+accuracy :  0.890173
+
+RUN 11
+dataset has been split : 1382/346
+model trained successfully
+correct predictions :  291/346
+accuracy :  0.84104
+
+RUN 12
+dataset has been split : 1382/346
+model trained successfully
+correct predictions :  300/346
+accuracy :  0.867052
+
+RUN 13
+dataset has been split : 1382/346
+model trained successfully
+correct predictions :  320/346
+accuracy :  0.924855
+
+RUN 14
+dataset has been split : 1382/346
+model trained successfully
+correct predictions :  321/346
+accuracy :  0.927746
+
+RUN 15
+dataset has been split : 1382/346
+model trained successfully
+correct predictions :  315/346
+accuracy :  0.910405
+
+RUN 16
+dataset has been split : 1382/346
+model trained successfully
+correct predictions :  330/346
+accuracy :  0.953757
+
+RUN 17
+dataset has been split : 1382/346
+model trained successfully
+correct predictions :  315/346
+accuracy :  0.910405
+
+RUN 18
+dataset has been split : 1382/346
+model trained successfully
+correct predictions :  292/346
+accuracy :  0.843931
+
+RUN 19
+dataset has been split : 1382/346
+model trained successfully
+correct predictions :  302/346
+accuracy :  0.872832
+
+RUN 20
+dataset has been split : 1382/346
+model trained successfully
+correct predictions :  328/346
+accuracy :  0.947977
+
+
+Mean Accuracy:  0.909249
+Std Dev:  0.0319675
