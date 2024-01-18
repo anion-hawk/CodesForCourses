@@ -70,11 +70,10 @@ def write_output(name, char_list):
 # Task 1
 if __name__ == '__main__':
 
-    check_output = True
-    if check_output: # used for debugging purposes of AES implementation
-        key = [ord(char) for char in 'Thats my Kung Fu']
-        plain_text = [ord(char) for char in 'Two One Nine Two']
-
+    debug = True
+    if debug: # used for debugging purposes of AES implementation
+        key = BitVector(textstring = 'Thats my Kung Fu')
+        message = BitVector(textstring = 'Two One Nine Two')
     else:
         key = read_input('Key')
         try:
@@ -85,13 +84,21 @@ if __name__ == '__main__':
         
         message = read_input('Plain Text')
 
+    print(key.get_bitvector_in_hex())
+    print(message.get_bitvector_in_hex())
+
+    print(key.length())
+    print(type(key[0:8]))
+    print(key[0:8].get_bitvector_in_hex())
+
     cipher_text = encrypt(key, message)
-    write_output('Ciphered Text', cipher_text)
+    # write_output('Ciphered Text', cipher_text)
 
     plain_text = decrypt(key, cipher_text)
-    write_output('Deciphered Text', plain_text)
+    # write_output('Deciphered Text', plain_text)
 
     print('Execution Time Details:')
     print('Key Schedule Time: ')
     print('Encryption Time: ')
     print('Decryption Time: ')
+
