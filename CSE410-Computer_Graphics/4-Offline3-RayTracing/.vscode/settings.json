@@ -1,0 +1,13 @@
+{
+	"files.associations": {
+		"cstdlib": "cpp",
+		"*.tcc": "cpp",
+		"random": "cpp",
+		"regex": "cpp",
+		"iostream": "cpp",
+		"chrono": "cpp",
+		"cmath": "cpp",
+		"complex": "cpp",
+		"vector": "cpp"
+	}
+}
