@@ -10,7 +10,7 @@ using namespace std;
 class DiscreteEventModel
 {
 public:
-	DiscreteEventModel(bool verbose = true, ofstream &output = cout) : output(output)
+	DiscreteEventModel(bool verbose = true)
 	{
 		current_time = 0;
 		running = false;
@@ -38,9 +38,8 @@ public:
 	}
 
 protected:
-	unsigned long long int current_time;
+	double current_time;
 	bool running, verbose;
-	ofstream output;
 };
 
 #endif // __DISCRETE_EVENT_SIMU_MODEL_HPP__
