@@ -1,0 +1,180 @@
+\ProvidesPackage{customPackage1}
+
+%%%%%  PAGE SETUP PACKAGES  %%%%%
+\usepackage[utf8]{inputenc} 			        % ensures the characters are read in unicode
+\usepackage[T1]{fontenc}                        % Output font encoding for international characters
+\usepackage[a4paper]{geometry}		            % modifies page layout
+\usepackage{fullpage}							% 1inch margin on every side
+
+\usepackage{mathpazo}                           % Palatino font
+
+
+
+%%%%%  DOCUMENT SETUP PACKAGES %%%%%
+\usepackage{fancyhdr}							% setup headers and footers
+\usepackage{setspace}							% set space between lines
+% \usepackage{lastpages}
+\usepackage{totpages}							% counts the number of pages in the document
+\usepackage{enumitem}							% custom lists
+\usepackage{hyperref}							% hyperlinks
+\usepackage{multicol}							% multiple columns in document
+\usepackage{wrapfig}							% wrap text around figures
+\usepackage{float}
+\usepackage{multicol}
+\usepackage{tabularx}
+
+
+%%%%%  ESSENTIAL PACKAGES  %%%%%
+\usepackage{graphicx}							% import images
+\usepackage{tikz}								% draw figures
+\usepackage{pgfplots}							% draw plots
+\usepackage{amsmath}							% adapts mathematical features of AMS-TeX
+\usepackage{amssymb}							% additional math symbols
+\usepackage{import}								% import TeX code from other files
+\usepackage{pdfpages}							% import external PDF pages
+
+
+%%%%%  EXTRA PACKAGES  %%%%%
+\usepackage{blindtext}						    % dummy text and document
+\usepackage{lipsum}								% dummy raw text
+\usepackage{caption}
+\usepackage{subcaption}						    % captions for sub-figures
+% \usepackage{circuitikz}						% draw electrical circuits
+% \usepackage{chemfig}							% draw chemical figures
+
+
+%%%%%  COMMANDS  %%%%%
+% \onehalfspacing								% 1.5 spacing from setspace package
+\graphicspath{ {images/} }				        % sets graphicx path to ./images
+\setlist[itemize]{noitemsep}
+\setlength{\parindent}{0em}
+\setlength{\parskip}{0.5em}
+
+\hypersetup{
+    colorlinks=true,
+    urlcolor=blue,
+    linkcolor = black,
+}
+
+
+
+\AtBeginDocument{								% code executed after \begin{document}
+	
+}
+
+%%% To be sorted out
+
+%%\usepackage[mode=buildnew,subpreambles=true]{standalone}
+%%\usepackage[backend=biber, style=apa, sorting=ynt]{biblatex}
+%\usepackage{array}
+%
+
+%\pgfplotsset{width=12cm,compat=newest}
+%%\usepgfplotslibrary{external}
+%%\tikzexternalize
+%\renewcommand{\theequation}{\roman{equation}}
+%
+%\geometry{a4paper, left=1in, top=1in, total={6.25in, 9.5in}}
+%\fancypagestyle{plain}{%
+%\fancyhf{}
+%\cfoot{\thepage} % get rid of headers on plain pages
+%\renewcommand{\headrulewidth}{0pt} % and the line
+%\renewcommand{\footrulewidth}{0pt}
+%}
+%\pagestyle{fancy}{
+%\fancyhf{} % delete current header and footer
+%\rfoot{\thepage}
+%\lfoot{\bfseries\leftmark}
+%\renewcommand{\headrulewidth}{0pt}
+%\renewcommand{\footrulewidth}{1pt}
+%%\addtolength{\headheight}{1pt} % space for the rule
+%%\addtolength{\headsep}{2em}
+%}
+%
+%
+%\makeatletter
+%\pgfplotsset{
+%    /tikz/max node/.style={
+%        anchor=south
+%    },
+%    /tikz/min node/.style={
+%        anchor=north
+%    },
+%    mark min/.style={
+%        point meta rel=per plot,
+%        visualization depends on={x \as \xvalue},
+%        scatter/@pre marker code/.code={%
+%            \ifx\pgfplotspointmeta\pgfplots@metamin
+%                \def\markopts{}%
+%                \node [min node] {
+%                    \pgfmathprintnumber[fixed]{\xvalue},%
+%                    \pgfmathprintnumber[fixed]{\pgfplotspointmeta}
+%                };
+%            \else
+%                \def\markopts{mark=none}
+%            \fi
+%            \expandafter\scope\expandafter[\markopts,every node near coord/.style=green]
+%        },%
+%        scatter/@post marker code/.code={%
+%            \endscope
+%        },
+%        scatter,
+%    },
+%    mark max/.style={
+%        point meta rel=per plot,
+%        visualization depends on={x \as \xvalue},
+%        scatter/@pre marker code/.code={%
+%        \ifx\pgfplotspointmeta\pgfplots@metamax
+%            \def\markopts{}%
+%            \node [max node] {
+%                \pgfmathprintnumber[fixed]{\xvalue},%
+%                \pgfmathprintnumber[fixed]{\pgfplotspointmeta}
+%            };
+%        \else
+%            \def\markopts{mark=none}
+%        \fi
+%            \expandafter\scope\expandafter[\markopts]
+%        },%
+%        scatter/@post marker code/.code={%
+%            \endscope
+%        },
+%        scatter
+%    }
+%}
+%\makeatother
+%
+%\makeatletter
+%
+%\newcommand\frontmatter{%
+%    \cleardoublepage
+%  %\@mainmatterfalse
+%  \pagenumbering{roman}}
+%  \pagestyle{plain}
+%
+%\newcommand\mainmatter{%
+%    \cleardoublepage
+% % \@mainmattertrue
+%  \pagenumbering{arabic}}
+%  \pagestyle{fancy}
+%
+%\newcommand\backmatter{%
+%  \if@openright
+%    \cleardoublepage
+%  \else
+%    \clearpage
+%  \fi
+% % \@mainmatterfalse
+%   }
+%\makeatother
+
+%
+%\renewcommand{\contentsname}{\huge Table of Contents}
+%
+%%\addbibresource{references.bib}
+%
+%\renewcommand{\baselinestretch}{1.1}
+%\tolerance=1
+%\emergencystretch=\maxdimen
+%\hyphenpenalty=10000
+%\hbadness=10000
+%

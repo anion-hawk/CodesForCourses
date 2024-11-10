@@ -1,0 +1,436 @@
+\documentclass[11pt]{article}
+
+\usepackage{customPackage1}
+\usepackage{palatino}
+
+\geometry{lmargin=0.75in, tmargin=0.75in, rmargin=0.75in, bmargin=1.25in}
+
+\renewcommand{\labelenumi}{\textbf{\arabic{enumi}.}}
+\renewcommand{\labelenumii}{\textbf{(\alph{enumii})}}
+\renewcommand{\labelenumiii}{\textbf{(\roman{enumiii})}}
+
+\title{CSE 472: Assignment on Feed-Forward Neural Networks}
+\author{1905070: Anindya Hoque}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section{Instructions for Running the Code}
+
+\subsection{Notebook Structure}
+
+The notebook is structured as follows:
+
+\begin{enumerate}
+	\item Import Libraries
+	\item Abstract Classes
+	\item Dense Layer
+	\item Activation Function: ReLU
+	\item Regression Function: Softmax
+	\item Regularization: Dropout
+	\item Normalization: Batch Normalization
+	\item Optimizer: Adam
+	\item Neural Network
+	\item Load Dataset
+	\item Architectures
+	\item Training
+	\item Testing
+\end{enumerate}
+
+Sections 2 through 9 contains the implementations of the various classes required for this assignment. Section 10 contains code that loads the dataset. Section 11 contains the definitions of the architectures that were used for training. Section 12 contains the training code. Section 13 contains the testing code.
+
+\subsection{Running the Code}
+
+For training the neural network(s), the code cells from Sections 1 through 12 should be run. This would save the best model as a Pickle file.
+
+For testing the neural network(s), the code cells from Sections 1 through 11 and 13 should be run. This would load the model from the Pickle file and test it on the test dataset.
+
+\section{Architectures}
+
+\subsection{Architecture 1}
+
+\begin{verbatim}
+	DenseLayer(28 * 28, 128),
+	ReLU(),
+	Dropout(0.1),
+	DenseLayer(128, 64),
+	ReLU(),
+	DenseLayer(64, 10),
+	Softmax()
+\end{verbatim}
+
+\subsection{Architecture 2}
+
+\begin{verbatim}
+	DenseLayer(28 * 28, 256),
+	ReLU(),
+	Dropout(0.05),
+	BatchNormalization(256, 0.9, 1e-5),
+	DenseLayer(256, 128),
+	ReLU(), 
+	Dropout(0.05),
+	BatchNormalization(128, 0.9, 1e-5),
+	DenseLayer(128, 64),
+	ReLU(),
+	BatchNormalization(64, 0.9, 1e-5),
+	DenseLayer(64, 10),
+	Softmax()
+\end{verbatim}
+
+\subsection{Architecture 3}
+
+\begin{verbatim}
+	DenseLayer(28 * 28, 256),
+	ReLU(),
+	Dropout(0.1),
+	BatchNormalization(256, 0.9, 1e-5),
+	DenseLayer(256, 128),
+	ReLU(), 
+	Dropout(0.1),
+	BatchNormalization(128, 0.9, 1e-5),
+	DenseLayer(128, 64),
+	ReLU(),
+	BatchNormalization(64, 0.9, 1e-5),
+	DenseLayer(64, 32),
+	ReLU(),
+	BatchNormalization(32, 0.9, 1e-5),
+	DenseLayer(32, 10),
+	Softmax()
+\end{verbatim}
+
+\section{Training}
+
+The neural networks were trained on the Fashion MNIST dataset. The dataset was split into a training set and a testing set, with 60000 and 10000 samples respectively. The training set was further split into a training set and a validation set, with 15\% of the training set being used for validation.
+
+The neural networks were trained using the Adam optimizer with learning rates of 0.005, 0.003, 0.002 and 0.001. The neural networks were trained for 20 epochs.
+
+\section{Results}
+
+\subsection{Training Loss}
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            width=12cm, height=7cm,  % Size of the plot
+            xlabel={Learning Rate},
+            ylabel={Score},
+            legend style={at={(1.05,1)}, anchor=north west}, % Legend outside the plot
+            grid=both, % Grid lines
+        ]
+
+            % Line 1
+            \addplot[
+                color=blue,
+                mark=square,
+                thick
+            ]
+            coordinates {(0.001,1.3347) (0.002,1.2126) (0.003,1.5509) (0.005,1.357)};
+            \addlegendentry{Architecture 1}
+
+            % Line 2
+            \addplot[
+                color=red,
+                mark=triangle,
+                thick
+            ]
+            coordinates {(0.001,0.5790) (0.002,0.5416) (0.003,0.4963) (0.005,0.7772)};
+            \addlegendentry{Architecture 2}
+
+            % Line 3
+            \addplot[
+                color=green,
+                mark=o,
+                thick
+            ]
+            coordinates {(0.001,0.5798) (0.002,0.5418) (0.003,0.6616) (0.005,0.7986)};
+            \addlegendentry{Architecture 3}
+
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Training Losses}
+\end{figure}
+
+\subsection{Training Accuracy}
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            width=12cm, height=7cm,  % Size of the plot
+            xlabel={Learning Rate},
+            ylabel={Score},
+            legend style={at={(1.05,1)}, anchor=north west}, % Legend outside the plot
+            grid=both, % Grid lines
+        ]
+
+            % Line 1
+            \addplot[
+                color=blue,
+                mark=square,
+                thick
+            ]
+            coordinates {(0.001, 0.6339) (0.002,0.7507) (0.003,0.4715) (0.005,0.6121)};
+            \addlegendentry{Architecture 1}
+
+            % Line 2
+            \addplot[
+                color=red,
+                mark=triangle,
+                thick
+            ]
+            coordinates {(0.001,0.8281) (0.002,0.8368) (0.003,0.8414) (0.005,0.8061)};
+            \addlegendentry{Architecture 2}
+
+            % Line 3
+            \addplot[
+                color=green,
+                mark=o,
+                thick
+            ]
+            coordinates {(0.001,0.8181) (0.002,0.8271) (0.003,0.8079) (0.005,0.7987)};
+            \addlegendentry{Architecture 3}
+
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Training Accuracies}
+\end{figure}
+
+
+\subsection{Validation Loss}
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            width=12cm, height=7cm,  % Size of the plot
+            xlabel={Learning Rate},
+            ylabel={Score},
+            legend style={at={(1.05,1)}, anchor=north west}, % Legend outside the plot
+            grid=both, % Grid lines
+        ]
+
+            % Line 1
+            \addplot[
+                color=blue,
+                mark=square,
+                thick
+            ]
+            coordinates {(0.001,1.1860) (0.002,1.2408) (0.003,1.5242) (0.005,1.3223)};
+            \addlegendentry{Architecture 1}
+
+            % Line 2
+            \addplot[
+                color=red,
+                mark=triangle,
+                thick
+            ]
+            coordinates {(0.001,0.5525) (0.002,0.4755) (0.003,0.4313) (0.005,0.5158)};
+            \addlegendentry{Architecture 2}
+
+            % Line 3
+            \addplot[
+                color=green,
+                mark=o,
+                thick
+            ]
+            coordinates {(0.001,0.4876) (0.002,0.5311) (0.003,0.4775) (0.005,0.6606)};
+            \addlegendentry{Architecture 3}
+
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Validation Losses}
+\end{figure}
+
+\subsection{Validation Accuracy}
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            width=12cm, height=7cm,  % Size of the plot
+            xlabel={Learning Rate},
+            ylabel={Score},
+            legend style={at={(1.05,1)}, anchor=north west}, % Legend outside the plot
+            grid=both, % Grid lines
+        ]
+
+            % Line 1
+            \addplot[
+                color=blue,
+                mark=square,
+                thick
+            ]
+            coordinates {(0.001, 0.6581) (0.002,0.7661) (0.003,0.4579) (0.005,0.6181)};
+            \addlegendentry{Architecture 1}
+
+            % Line 2
+            \addplot[
+                color=red,
+                mark=triangle,
+                thick
+            ]
+            coordinates {(0.001,0.8523) (0.002,0.8639) (0.003,0.8576) (0.005,0.8660)};
+            \addlegendentry{Architecture 2}
+
+            % Line 3
+            \addplot[
+                color=green,
+                mark=o,
+                thick
+            ]
+            coordinates {(0.001,0.8527) (0.002,0.8531) (0.003,0.8561) (0.005,0.8579)};
+            \addlegendentry{Architecture 3}
+
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Validation Accuracies}
+\end{figure}
+
+\newpage
+
+\subsection{Validation Macro F1 Score}
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            width=12cm, height=7cm,  % Size of the plot
+            xlabel={Learning Rate},
+            ylabel={Score},
+            legend style={at={(1.05,1)}, anchor=north west}, % Legend outside the plot
+            grid=both, % Grid lines
+        ]
+
+            % Line 1
+            \addplot[
+                color=blue,
+                mark=square,
+                thick
+            ]
+            coordinates {(0.001, 0.6573) (0.002,0.7676) (0.003,0.4692) (0.005,0.6160)};
+            \addlegendentry{Architecture 1}
+
+            % Line 2
+            \addplot[
+                color=red,
+                mark=triangle,
+                thick
+            ]
+            coordinates {(0.001,0.8496) (0.002,0.8618) (0.003,0.8573) (0.005,0.8629)};
+            \addlegendentry{Architecture 2}
+
+            % Line 3
+            \addplot[
+                color=green,
+                mark=o,
+                thick
+            ]
+            coordinates {(0.001,0.8516) (0.002,0.8499) (0.003,0.8525) (0.005,0.8541)};
+            \addlegendentry{Architecture 3}
+
+			\addplot[
+				color=black,
+				mark=x,
+				thick,
+				mark size=4pt				
+			]
+			coordinates {(0.005,0.8629)};
+			\addlegendentry{Best Model}
+
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Validation Macro F1 Scores}
+\end{figure}
+
+\subsection{Testing Dataset Scores}
+
+The best model was selected based on the validation Macro F1 score. The model was then tested on the test dataset.  The best model was Architecture 2 with a learning rate of 0.005. The Macro F1 score of this model on the validation set was 0.8629.
+
+\begin{center}
+	\begin{tabular}{|l|c|}
+		\hline
+		\textbf{Metric} & \textbf{Score on Test Dataset} \\
+		\hline
+		Accuracy & 0.8548 \\
+		Loss & 0.5691 \\
+		Macro F1 Score & 0.8525 \\
+		\hline
+	\end{tabular}
+\end{center}
+
+\subsection{Confusion Matrix}
+\vspace{-0.7cm}
+
+\begin{figure}[!h]
+	\centering
+	\includegraphics[width=0.7\textwidth]{confusion_matrix_architecture_2_lr_0.005.png}
+\end{figure}
+
+\section{Confusion Matrices}
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.75\textwidth]{confusion_matrix_1_lr_0.005.png}
+\end{figure}
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.75\textwidth]{confusion_matrix_1_lr_0.003.png}
+\end{figure}
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.75\textwidth]{confusion_matrix_1_lr_0.002.png}
+\end{figure}
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.75\textwidth]{confusion_matrix_1_lr_0.001.png}
+\end{figure}
+
+\newpage 
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.75\textwidth]{confusion_matrix_2_lr_0.005.png}
+\end{figure}
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.75\textwidth]{confusion_matrix_2_lr_0.003.png}
+\end{figure}
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.75\textwidth]{confusion_matrix_2_lr_0.002.png}
+\end{figure}
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.75\textwidth]{confusion_matrix_2_lr_0.001.png}
+\end{figure}
+
+\newpage
+
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.75\textwidth]{confusion_matrix_3_lr_0.005.png}
+\end{figure}
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.75\textwidth]{confusion_matrix_3_lr_0.003.png}
+\end{figure}
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.75\textwidth]{confusion_matrix_3_lr_0.002.png}
+\end{figure}
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.75\textwidth]{confusion_matrix_3_lr_0.001.png}
+\end{figure}
+
+\end{document}
