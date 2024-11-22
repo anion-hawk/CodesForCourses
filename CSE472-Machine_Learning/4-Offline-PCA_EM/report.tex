@@ -1,0 +1,109 @@
+\documentclass[11pt]{article}
+
+\usepackage{customPackage1}
+\usepackage{palatino}
+
+\geometry{lmargin=0.75in, tmargin=0.75in, rmargin=0.75in, bmargin=1.25in}
+
+\renewcommand{\labelenumi}{\textbf{\arabic{enumi}.}}
+\renewcommand{\labelenumii}{\textbf{(\alph{enumii})}}
+\renewcommand{\labelenumiii}{\textbf{(\roman{enumiii})}}
+
+\title{CSE 472: Assignment on Principal Component Analysis (PCA) and Expectation-Maximization (EM) algorithm}
+\author{1905070: Anindya Hoque}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section{Instructions for Running the Code}
+
+\subsection{Notebook Structure}
+
+The notebook is structured as follows:
+
+\begin{enumerate}
+	\item Import Libraries
+	\item Load Dataset
+	\begin{enumerate}
+        \item Data Preprocessing
+    \end{enumerate}
+	\item Principal Component Analysis
+	\begin{enumerate}
+        \item UMAP Visualization
+        \item t-SNE Visualization
+    \end{enumerate}
+	\item Expectation-Maximization
+\end{enumerate}
+
+Sections 2 contains code that loads the dataset. Section 3 contains all the relevant code for the Principal Component Analysis (PCA) algorithm. Section 4 contains all the relevant code for the Expectation-Maximization (EM) algorithm.
+
+\subsection{Running the Code}
+
+\subsubsection{Principal Component Analysis}
+
+The dataset has to be loaded and preprocessed by running relevant cells in the \texttt{Load Dataset} section. The PCA algorithm can be run by running the code in the \texttt{Principal Component Analysis} section.
+
+\subsubsection{Expectation-Maximization}
+
+The dataset has to be loaded by running relevant cells in the \texttt{Load Dataset} section. The EM algorithm can be run by running the code in the \texttt{Expectation-Maximization} section.
+
+\section{Results}
+
+\subsection{Principal Component Analysis}
+
+The provided dataset was reduced to 2 dimensions using PCA, UMAP and t-SNE, and visualized using scatter plots. The scatter plots are shown below.
+
+\subsubsection{PCA Visualization}
+
+\begin{figure}[!h]
+	\centering
+	\includegraphics[width=0.65\textwidth]{pca.png}
+\end{figure}
+
+\subsubsection{UMAP Visualization}
+
+\begin{figure}[!h]
+	\centering
+	\includegraphics[width=0.65\textwidth]{umap.png}
+\end{figure}
+
+\newpage
+
+\subsubsection{t-SNE Visualization}
+
+\begin{figure}[!h]
+	\centering
+	\includegraphics[width=0.65\textwidth]{tsne.png}
+\end{figure}
+
+
+\subsection{Expectation-Maximization}
+
+The Expectation-Maximization (EM) algorithm was run on the provided dataset. The algorithm converged after 357 iterations. The obtained results are shown below.
+\vspace{-1em}
+
+\begin{center}
+	\begin{tabular}{|l|c|c|}
+		\hline
+		\textbf{Cluster} & \textbf{0} & \textbf{1} \\
+		\hline
+		\textbf{Family Planning} & Yes & No \\
+        \textbf{Lambda} & 1.7824 & 4.9107 \\
+        \textbf{Weights} & 0.3560 & 0.6440 \\
+        \hline
+        \textbf{Proportion in Cluster} & 0.344 & 0.656 \\
+        \textbf{Mean} & 1.2471 & 5.1341 \\
+		\hline
+	\end{tabular}
+\end{center}
+
+\vspace{-0.75em}
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=0.65\textwidth]{em.png}
+\end{figure}
+
+\end{document}
